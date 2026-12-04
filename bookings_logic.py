@@ -7,11 +7,10 @@
 """
 
 from datetime import datetime
+from debug_logger import logger
 
 
-# ---------------------------------------------------------------
 # Проверка пересечения интервалов дат
-# ---------------------------------------------------------------
 
 def dates_overlap(date_in1, date_out1, date_in2, date_out2):
     """
@@ -54,9 +53,7 @@ def has_conflict(new_date_in, new_date_out, existing_bookings):
     return False
 
 
-# ---------------------------------------------------------------
 # Расчёт количества ночей
-# ---------------------------------------------------------------
 
 def calculate_nights(date_in, date_out):
     """
@@ -72,23 +69,24 @@ def calculate_nights(date_in, date_out):
     Исключения:
         ValueError — некорректный формат дат или date_out <= date_in
     """
+    logger.debug("calculate_nights: date_in=%s, date_out=%s", date_in, date_out)
     try:
         d_in = datetime.strptime(date_in, "%Y-%m-%d")
         d_out = datetime.strptime(date_out, "%Y-%m-%d")
     except ValueError:
+        logger.error("calculate_nights: некорректный формат дат — date_in=%s, date_out=%s", date_in, date_out)
         raise ValueError("Даты должны быть в формате ГГГГ-ММ-ДД.")
 
     nights = (d_out - d_in).days
 
     if nights <= 0:
+        logger.error("calculate_nights: date_out <= date_in — nights=%d", nights)
         raise ValueError("Дата выезда должна быть позже даты заезда.")
 
     return nights
 
 
-# ---------------------------------------------------------------
 # Расчёт стоимости проживания
-# ---------------------------------------------------------------
 
 def calculate_accommodation_total(nights, price_per_night):
     """
@@ -128,9 +126,7 @@ def calculate_booking_total(date_in, date_out, price_per_night):
     }
 
 
-# ---------------------------------------------------------------
 # Расчёт загрузки гостиницы
-# ---------------------------------------------------------------
 
 def calculate_occupancy_rate(occupied_rooms, total_rooms):
     """
@@ -165,9 +161,7 @@ def calculate_occupancy_for_period(daily_occupancy_data):
     return round(total_percent / len(daily_occupancy_data), 1)
 
 
-# ---------------------------------------------------------------
 # Расчёт выручки
-# ---------------------------------------------------------------
 
 def calculate_revenue(bookings, date_from, date_to):
     """
@@ -200,9 +194,7 @@ def calculate_revenue(bookings, date_from, date_to):
     }
 
 
-# ---------------------------------------------------------------
 # Проверка досрочного выезда
-# ---------------------------------------------------------------
 
 def is_early_checkout(date_out, today=None):
     """

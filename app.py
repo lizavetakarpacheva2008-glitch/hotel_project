@@ -35,15 +35,18 @@ from billing import (
 from exceptions import ValidationException, BookingConflictException
 from reports import get_occupancy_report, get_revenue_report, get_current_bookings
 from datetime import datetime, timedelta
+from debug_logger import logger
 
 app = Flask(__name__)
 app.secret_key = "hotel_secret_key_2026"
+
 
 # Фильтр для форматирования чисел с разделителем тысяч
 @app.template_filter("format_thousands")
 def format_thousands(value):
     """Форматирует число с разделителем тысяч (пробелы)."""
     return "{:,}".format(int(value)).replace(",", "\u00a0")
+
 
 # Фильтр для форматирования даты в ДД.ММ.ГГГГ
 @app.template_filter("format_date")
@@ -54,8 +57,18 @@ def format_date(date_str):
         return parts[2] + "." + parts[1] + "." + parts[0]
     return date_str
 
+
 # Инициализация базы данных при запуске приложения
 init_db()
+
+
+logger.info("Приложение Grand Peter запущено")
+
+
+@app.before_request
+def log_request():
+    """Логирование входящих запросов."""
+    logger.info("Запрос: %s %s", request.method, request.path)
 
 
 @app.route("/")

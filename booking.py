@@ -11,6 +11,7 @@ from exceptions import ValidationException, BookingConflictException
 from roomfund import find_free_rooms, get_room_by_id as _get_room_from_roomfund
 from billing import calculate_invoice, save_invoice_to_booking
 from bookings_logic import dates_overlap, calculate_nights, calculate_accommodation_total
+from debug_logger import logger
 
 
 # ---------------------------------------------------------------
@@ -206,6 +207,7 @@ def add_booking(guest_id, room_id, date_in, date_out, status="создана"):
 
     if room_id not in free_ids:
         room = _get_room_from_roomfund(room_id)
+        logger.warning("BookingConflictException: room_id=%d, date_in=%s, date_out=%s", room_id, date_in, date_out)
         raise BookingConflictException(
             "Номер " + room["number"] + " уже занят на выбранные даты. "
             "Выберите другой номер или другие даты."
@@ -304,6 +306,7 @@ def update_booking(booking_id, guest_id, room_id, date_in, date_out, status):
     )
     if conflict_id:
         room = _get_room_from_roomfund(room_id)
+        logger.warning("BookingConflictException (update): room_id=%d, date_in=%s, date_out=%s", room_id, date_in, date_out)
         raise BookingConflictException(
             "Номер " + room["number"] + " уже занят на выбранные даты."
         )
