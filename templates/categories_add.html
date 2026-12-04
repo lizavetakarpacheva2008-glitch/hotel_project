@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить категорию{% endblock %}
+
+{% block content %}
+<h2>Добавить категорию</h2>
+
+{% if error %}
+<div class="error-message">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="/categories/add">
+    <div class="form-group">
+        <label for="name">Название:</label>
+        <input type="text" id="name" name="name" required placeholder="Например: Бизнес">
+    </div>
+
+    <div class="form-group">
+        <label for="price_per_night">Тариф за сутки (руб):</label>
+        <input type="number" id="price_per_night" name="price_per_night" min="0.01" step="0.01" required placeholder="3000">
+    </div>
+
+    <div class="form-group">
+        <label for="capacity">Вместимость (чел.):</label>
+        <input type="number" id="capacity" name="capacity" min="1" required placeholder="2">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Добавить</button>
+    <a href="/categories" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать бронь №{{ booking.id }}{% endblock %}
+
+{% block content %}
+<h2>Редактировать бронь №{{ booking.id }}</h2>
+
+{% if error %}
+<div class="error-message">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="/bookings/edit/{{ booking.id }}">
+    <div class="form-group">
+        <label for="guest_id">Гость:</label>
+        <select id="guest_id" name="guest_id" required>
+            <option value="">-- Выберите гостя --</option>
+            {% for guest in guests %}
+            <option value="{{ guest.id }}" {% if guest.id == booking.guest_id %}selected{% endif %}>
+                {{ guest.fio }} ({{ guest.phone }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="date_in">Дата заезда:</label>
+        <input type="date" id="date_in" name="date_in" value="{{ booking.date_in }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="date_out">Дата выезда:</label>
+        <input type="date" id="date_out" name="date_out" value="{{ booking.date_out }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="status">Статус:</label>
+        <select id="status" name="status">
+            <option value="создана" {% if booking.status == 'создана' %}selected{% endif %}>создана</option>
+            <option value="подтверждена" {% if booking.status == 'подтверждена' %}selected{% endif %}>подтверждена</option>
+            <option value="заезд" {% if booking.status == 'заезд' %}selected{% endif %}>заезд</option>
+            <option value="выезд" {% if booking.status == 'выезд' %}selected{% endif %}>выезд</option>
+            <option value="отменена" {% if booking.status == 'отменена' %}selected{% endif %}>отменена</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="room_id">Номер:</label>
+        <select id="room_id" name="room_id" required>
+            {% for room in rooms %}
+            <option value="{{ room.id }}" {% if room.id == booking.room_id %}selected{% endif %}>
+                №{{ room.number }} — {{ room.category_name }}, {{ room.price_per_night|int|format_thousands }} ₽/сут
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <p><strong>Сумма:</strong> {{ booking.total_amount|int|format_thousands }} ₽</p>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="/bookings" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Счёт гостя — бронь №{{ invoice.booking_id }}{% endblock %}
+
+{% block content %}
+<h2>Счёт гостя — бронь №{{ invoice.booking_id }}</h2>
+
+{% if error %}
+<div class="error-message">{{ error }}</div>
+{% endif %}
+
+{% if success %}
+<div class="success-message">{{ success }}</div>
+{% endif %}
+
+{% if invoice %}
+<!-- Информация о брони -->
+<div class="invoice-header">
+    <p><strong>Гость:</strong> {{ invoice.guest_fio }}</p>
+    <p><strong>Номер:</strong> {{ invoice.room_number }} ({{ invoice.category_name }})</p>
+    <p><strong>Заезд:</strong> {{ invoice.date_in|format_date }} → <strong>Выезд:</strong> {{ invoice.date_out|format_date }}</p>
+    <p><strong>Количество ночей:</strong> {{ invoice.nights }}</p>
+</div>
+
+<!-- Стоимость проживания -->
+<div class="invoice-section">
+    <h3>Проживание</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Параметр</th>
+                <th>Значение</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Тариф за сутки</td>
+                <td>{{ invoice.price_per_night|int|format_thousands }} ₽</td>
+            </tr>
+            <tr>
+                <td>Количество ночей</td>
+                <td>{{ invoice.nights }}</td>
+            </tr>
+            <tr>
+                <td><strong>Итого за проживание</strong></td>
+                <td><strong>{{ invoice.accommodation_total|int|format_thousands }} ₽</strong></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Оказанные услуги -->
+<div class="invoice-section">
+    <h3>Дополнительные услуги</h3>
+    {% if invoice.services %}
+    <table>
+        <thead>
+            <tr>
+                <th>Услуга</th>
+                <th>Цена</th>
+                <th>Кол-во</th>
+                <th>Сумма</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in invoice.services %}
+            <tr>
+                <td>{{ s.service_name }}</td>
+                <td>{{ s.price|int|format_thousands }} ₽</td>
+                <td>{{ s.quantity }}</td>
+                <td>{{ s.total|int|format_thousands }} ₽</td>
+                <td>{{ s.date|format_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"><strong>Итого за услуги:</strong></td>
+                <td><strong>{{ invoice.services_total|int|format_thousands }} ₽</strong></td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+    {% else %}
+    <p class="no-data">Услуги не оказаны.</p>
+    {% endif %}
+</div>
+
+<!-- Итоговая сумма -->
+<div class="invoice-total">
+    <h3>ИТОГО К ОПЛАТЕ: {{ invoice.grand_total|int|format_thousands }} ₽</h3>
+</div>
+
+<!-- Форма добавления услуги -->
+<div class="invoice-add-service">
+    <h3>Добавить услугу</h3>
+    <form method="POST" action="/billing/{{ invoice.booking_id }}">
+        <div class="form-group">
+            <label for="service_id">Услуга:</label>
+            <select id="service_id" name="service_id" required>
+                <option value="">-- Выберите услугу --</option>
+                {% for svc in services %}
+                <option value="{{ svc.id }}">{{ svc.name }} — {{ svc.price|int|format_thousands }} ₽</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="quantity">Количество:</label>
+            <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+</div>
+
+<!-- Кнопки действий -->
+<div class="invoice-actions">
+    <a href="/billing/calculate/{{ invoice.booking_id }}" class="btn btn-primary">
+        Рассчитать счёт
+    </a>
+    {% if early_checkout_warning %}
+    <a href="/billing/checkout/{{ invoice.booking_id }}?confirm=1" class="btn btn-checkout"
+       onclick="return confirm('Дата выезда брони ещё не наступила. Оформить досрочный выезд?')">
+        Оформить выезд (досрочно)
+    </a>
+    {% else %}
+    <a href="/billing/checkout/{{ invoice.booking_id }}" class="btn btn-checkout">
+        Оформить выезд
+    </a>
+    {% endif %}
+    <a href="/bookings" class="btn btn-outline">К списку броней</a>
+</div>
+{% endif %}
+{% endblock %}

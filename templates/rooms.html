@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Номерной фонд{% endblock %}
+
+{% block content %}
+<h2>Номерной фонд</h2>
+
+<div class="filters">
+    <form method="GET" action="/rooms">
+        <label>Статус:
+            <select name="status">
+                <option value="">Все</option>
+                <option value="свободен" {% if status_filter == 'свободен' %}selected{% endif %}>Свободен</option>
+                <option value="занят" {% if status_filter == 'занят' %}selected{% endif %}>Занят</option>
+                <option value="на уборке" {% if status_filter == 'на уборке' %}selected{% endif %}>На уборке</option>
+                <option value="на ремонте" {% if status_filter == 'на ремонте' %}selected{% endif %}>На ремонте</option>
+            </select>
+        </label>
+        <label>Категория:
+            <select name="category">
+                <option value="">Все</option>
+                {% for cat in categories %}
+                <option value="{{ cat.name }}" {% if category_filter == cat.name %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Применить</button>
+        <a href="/rooms" class="btn btn-outline">Сбросить</a>
+    </form>
+</div>
+
+<div class="actions">
+    <a href="/rooms/add" class="btn btn-primary">Добавить номер</a>
+    <a href="/categories" class="btn btn-outline">Управление категориями</a>
+</div>
+
+<div class="table-wrap">
+    <table class="table-centered">
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Номер</th>
+            <th>Категория</th>
+            <th>Этаж</th>
+            <th>Статус</th>
+            <th>Тариф за сутки</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for room in rooms %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ room.number }}</td>
+            <td>{{ room.category_name }}</td>
+            <td>{{ room.floor }}</td>
+            <td>
+                {% if room.status == 'на уборке' %}
+                <span class="badge badge-на-уборке">{{ room.status|title }}</span>
+                {% elif room.status == 'на ремонте' %}
+                <span class="badge badge-на-ремонт">{{ room.status|title }}</span>
+                {% else %}
+                <span class="badge badge-{{ room.status }}">{{ room.status|title }}</span>
+                {% endif %}
+            </td>
+            <td>{{ room.price_per_night|int|format_thousands }} ₽</td>
+            <td>
+                <a href="/rooms/edit/{{ room.id }}" class="btn-pill btn-pill-edit">Изменить</a>
+                <form method="POST" action="/rooms/delete/{{ room.id }}" style="display:inline" onsubmit="return confirm('Удалить номер {{ room.number }}?')">
+                    <button type="submit" class="btn-pill btn-pill-cancel">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+    </div>
+    {% if not rooms %}
+<p class="no-data">Номера не найдены.</p>
+{% endif %}
+{% endblock %}

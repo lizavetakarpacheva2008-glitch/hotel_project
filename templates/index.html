@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Grand Peter{% endblock %}
+
+{% block content %}
+<h2>Добро пожаловать в Grand Peter!</h2>
+
+<div class="dashboard-cards">
+    <!-- Карточка 1: Номерной фонд -->
+    <a href="/rooms" class="card">
+        <div class="card-icon">🏨</div>
+        <h3>Номерной фонд</h3>
+        <p class="card-description">Справочник номеров и категорий</p>
+        <div class="card-counter">{{ total_rooms }} номеров</div>
+    </a>
+
+    <!-- Карточка 2: Бронирование -->
+    <a href="/bookings" class="card">
+        <div class="card-icon">📋</div>
+        <h3>Бронирование</h3>
+        <p class="card-description">Оформление и статусы броней</p>
+        <div class="card-counter">{{ active_bookings }} активных</div>
+    </a>
+
+    <!-- Карточка 3: Расчёт и услуги -->
+    <a href="/billing" class="card">
+        <div class="card-icon">💳</div>
+        <h3>Расчёт и услуги</h3>
+        <p class="card-description">Счета гостей и дополнительные услуги</p>
+        <div class="card-counter">{{ pending_billing }} к расчёту</div>
+    </a>
+
+    <!-- Карточка 4: Отчётность -->
+    <a href="/reports" class="card">
+        <div class="card-icon">📊</div>
+        <h3>Отчётность</h3>
+        <p class="card-description">Загрузка, выручка, текущие брони</p>
+        <div class="card-counter">{{ today_occupancy }}% загрузка</div>
+    </a>
+</div>
+
+<!-- Информационная панель -->
+<div class="info-panel">
+    <div class="info-item">
+        <span class="info-label">Сегодняшняя загрузка:</span>
+        <span class="info-value">{{ today_occupancy }}%</span>
+    </div>
+    {% if upcoming_checkin %}
+    <div class="info-item">
+        <span class="info-label">Ближайший заезд:</span>
+        <span class="info-value">{{ upcoming_checkin.date_in }} — {{ upcoming_checkin.guest_fio }}</span>
+    </div>
+    {% else %}
+    <div class="info-item">
+        <span class="info-label">Ближайший заезд:</span>
+        <span class="info-value">Не запланирован</span>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

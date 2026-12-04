@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать номер {{ room.number }}{% endblock %}
+
+{% block content %}
+<h2>Редактировать номер {{ room.number }}</h2>
+
+{% if error %}
+<div class="error-message">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="/rooms/edit/{{ room.id }}">
+    <div class="form-group">
+        <label for="number">Номер комнаты:</label>
+        <input type="text" id="number" name="number" value="{{ room.number }}" required placeholder="Например: 105">
+    </div>
+
+    <div class="form-group">
+        <label for="category_id">Категория:</label>
+        <select id="category_id" name="category_id" required>
+            <option value="">-- Выберите категорию --</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if cat.id == room.category_id %}selected{% endif %}>
+                {{ cat.name }} ({{ cat.price_per_night }} руб/сут)
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="floor">Этаж:</label>
+        <input type="number" id="floor" name="floor" min="1" value="{{ room.floor }}" required placeholder="1">
+    </div>
+
+    <div class="form-group">
+        <label for="status">Статус:</label>
+        <select id="status" name="status">
+            <option value="свободен" {% if room.status == 'свободен' %}selected{% endif %}>свободен</option>
+            <option value="занят" {% if room.status == 'занят' %}selected{% endif %}>занят</option>
+            <option value="на уборке" {% if room.status == 'на уборке' %}selected{% endif %}>на уборке</option>
+            <option value="на ремонте" {% if room.status == 'на ремонте' %}selected{% endif %}>на ремонте</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="/rooms" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

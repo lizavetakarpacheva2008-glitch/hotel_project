@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Текущие бронирования{% endblock %}
+
+{% block content %}
+<h2>Текущие бронирования</h2>
+
+<div class="actions">
+    <a href="/reports" class="btn btn-outline">К списку отчётов</a>
+    <a href="/bookings" class="btn btn-outline">К списку броней</a>
+</div>
+
+<p>Активные брони (статусы: «создана», «подтверждена», «заезд»):</p>
+
+{% if bookings %}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Гость</th>
+                <th>Телефон</th>
+                <th>Номер</th>
+                <th>Категория</th>
+                <th style="width:110px">Заезд</th>
+                <th style="width:110px">Выезд</th>
+                <th>Статус</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ b.guest_fio }}</td>
+                <td>{{ b.guest_phone }}</td>
+                <td>{{ b.room_number }}</td>
+                <td>{{ b.category_name }}</td>
+                <td>{{ b.date_in|format_date }}</td>
+                <td>{{ b.date_out|format_date }}</td>
+                <td><span class="badge badge-{{ b.status }}">{{ b.status|title }}</span></td>
+                <td>
+                    {% if b.status == 'создана' %}
+                        —
+                    {% else %}
+                        {{ b.total_amount|int|format_thousands }} ₽
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="8"><strong>Всего активных броней:</strong></td>
+                <td><strong>{{ bookings|length }}</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% else %}
+<p class="no-data">Нет активных броней.</p>
+{% endif %}
+{% endblock %}

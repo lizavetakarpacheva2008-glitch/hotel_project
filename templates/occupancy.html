@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка гостиницы{% endblock %}
+
+{% block content %}
+<h2>Загрузка гостиницы</h2>
+
+<div class="actions">
+    <a href="/reports" class="btn btn-outline">К списку отчётов</a>
+</div>
+
+{% if error %}
+<div class="error-message">{{ error }}</div>
+{% endif %}
+
+<form method="GET" action="/reports/occupancy">
+    <div class="form-group">
+        <label for="date_from">Дата начала:</label>
+        <input type="date" id="date_from" name="date_from" value="{{ date_from }}" required>
+    </div>
+    <div class="form-group">
+        <label for="date_to">Дата окончания:</label>
+        <input type="date" id="date_to" name="date_to" value="{{ date_to }}" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Рассчитать</button>
+</form>
+
+{% if report %}
+<!-- Сводка -->
+<div class="report-summary">
+    <p><strong>Период:</strong> {{ report.date_from }} — {{ report.date_to }}</p>
+    <p><strong>Средняя загрузка:</strong> {{ report.avg_occupancy }}%</p>
+</div>
+
+<!-- Визуальный бар -->
+<div class="report-bar">
+    <div class="bar-chart">
+        <div class="bar-fill" style="width: {{ report.avg_occupancy }}%;"></div>
+        <span>{{ report.avg_occupancy }}%</span>
+    </div>
+    <div class="report-bar-info">
+        {{ report.avg_occupancy }}% — {{ report.avg_occupancy|round|int }} номеро-ночей из {{ report.total_rooms * report.total_days }}
+    </div>
+</div>
+
+<!-- Пояснение формулы -->
+<p class="report-formula">
+    Занятость = проданные номеро-ночи / (количество номеров × ночей в периоде)
+</p>
+
+<!-- Таблица по дням -->
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Занято</th>
+                <th>Свободно</th>
+                <th>Загрузка</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day in report.daily %}
+            <tr>
+                <td>{{ day.date }}</td>
+                <td>{{ day.occupied }}</td>
+                <td>{{ day.free }}</td>
+                <td>
+                    <div class="bar-chart">
+                        <div class="bar-fill" style="width: {{ day.percent }}%;"></div>
+                        <span>{{ day.percent }}%</span>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"><strong>Средняя загрузка за период:</strong></td>
+                <td><strong>{{ report.avg_occupancy }}%</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% elif date_from and date_to %}
+<p class="no-data">Нет данных за указанный период.</p>
+{% endif %}
+{% endblock %}

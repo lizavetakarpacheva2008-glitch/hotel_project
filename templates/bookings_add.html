@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Создать бронь{% endblock %}
+
+{% block content %}
+<h2>Создать бронь</h2>
+
+{% if error %}
+<div class="error-message">{{ error }}</div>
+{% endif %}
+
+{% if success %}
+<div class="success-message">{{ success }}</div>
+{% endif %}
+
+<form method="POST" action="/bookings/add">
+    {% if step == 1 %}
+    <!-- Шаг 1: выбор дат -->
+    <div class="form-group">
+        <label for="date_in">Дата заезда:</label>
+        <input type="date" id="date_in" name="date_in" value="{{ date_in }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="date_out">Дата выезда:</label>
+        <input type="date" id="date_out" name="date_out" value="{{ date_out }}" required>
+    </div>
+
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Найти номер</button>
+        <a href="/bookings" class="btn btn-outline">Отмена</a>
+    </div>
+
+    {% else %}
+    <!-- Шаг 2: выбор номера и данные гостя -->
+    <fieldset class="filters">
+        <legend>Шаг 2. Выберите номер и укажите данные гостя</legend>
+
+        <div class="form-group">
+            <label for="date_in">Дата заезда:</label>
+            <input type="date" id="date_in" name="date_in" value="{{ date_in }}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="date_out">Дата выезда:</label>
+            <input type="date" id="date_out" name="date_out" value="{{ date_out }}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="guest_id">Гость:</label>
+            <select id="guest_id" name="guest_id" required>
+                <option value="">-- Выберите гостя --</option>
+                {% for guest in guests %}
+                <option value="{{ guest.id }}" {% if guest.id|string == request.form.get('guest_id','') %}selected{% endif %}>
+                    {{ guest.fio }} ({{ guest.phone }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if free_rooms %}
+        <div class="form-group">
+            <label for="room_id">Свободный номер:</label>
+            <select id="room_id" name="room_id" required>
+                <option value="">-- Выберите номер --</option>
+                {% for room in free_rooms %}
+                <option value="{{ room.id }}">
+                    №{{ room.number }} — {{ room.category_name }}, {{ room.price_per_night|int|format_thousands }} ₽/сут
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% else %}
+        <p class="no-data">На выбранные даты свободных номеров нет.</p>
+        {% endif %}
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Создать бронь</button>
+            <a href="/bookings" class="btn btn-outline">Отмена</a>
+            <a href="/bookings/add" class="btn btn-outline">Изменить даты</a>
+        </div>
+    </fieldset>
+    {% endif %}
+</form>
+{% endblock %}

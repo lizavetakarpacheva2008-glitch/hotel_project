@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Расчёт и услуги{% endblock %}
+
+{% block content %}
+<h2>Расчёт и услуги</h2>
+
+{% if bookings %}
+<div class="info-panel summary-bar">
+    <div class="info-item">
+        <span class="info-label">Ожидают расчёта:</span>
+        <span class="info-value">
+            {{ bookings|selectattr("status", "equalto", "заезд")|list|length }} в статусе «заезд»,
+            {{ bookings|selectattr("status", "equalto", "выезд")|list|length }} в статусе «выезд»
+        </span>
+    </div>
+</div>
+{% endif %}
+
+<div class="actions">
+    <a href="/bookings" class="btn btn-outline">К списку броней</a>
+</div>
+
+{% if bookings %}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Гость</th>
+                <th>Номер</th>
+                <th style="width:110px">Заезд</th>
+                <th style="width:110px">Выезд</th>
+                <th>Статус</th>
+                <th>Сумма</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ b.guest_fio }}</td>
+                <td>{{ b.room_number }}</td>
+                <td>{{ b.date_in|format_date }}</td>
+                <td>{{ b.date_out|format_date }}</td>
+                <td><span class="badge badge-{{ b.status }}">{{ b.status|title }}</span></td>
+                <td>
+                    {% if b.status == 'выезд' %}
+                        {{ b.total_amount|int|format_thousands }} ₽
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/billing/{{ b.id }}" class="btn-pill btn-pill-edit">Открыть счёт</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="no-data">Нет броней, ожидающих расчёт.</p>
+{% endif %}
+{% endblock %}

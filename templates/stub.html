@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} — Grand Peter</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Grand Peter</h1>
+        <nav>
+            <a href="/" class="{% if request.endpoint == 'index' %}active{% endif %}">Главная</a>
+            <a href="/rooms" class="{% if request.endpoint == 'rooms' %}active{% endif %}">Номерной фонд</a>
+            <a href="/bookings" class="{% if request.endpoint == 'bookings' %}active{% endif %}">Бронирование</a>
+            <a href="/billing" class="{% if request.endpoint == 'billing' %}active{% endif %}">Расчёт и услуги</a>
+            <a href="/reports" class="{% if request.endpoint == 'reports' %}active{% endif %}">Отчётность</a>
+        </nav>
+    </header>
+    <main>
+        <h2>{{ title }}</h2>
+        <p>Модуль в разработке.</p>
+    </main>
+    <footer>
+        <p>&copy; 2026 Grand Peter</p>
+    </footer>
+</body>
+</html>

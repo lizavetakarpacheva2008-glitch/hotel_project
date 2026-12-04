@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск свободных номеров{% endblock %}
+
+{% block content %}
+<h2>Поиск свободных номеров</h2>
+
+<form method="GET" action="/free-rooms">
+    <div class="form-group">
+        <label for="date_in">Дата заезда:</label>
+        <input type="date" id="date_in" name="date_in" value="{{ date_in }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="date_out">Дата выезда:</label>
+        <input type="date" id="date_out" name="date_out" value="{{ date_out }}" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Найти</button>
+</form>
+
+{% if found_rooms %}
+<h3>Найдено свободных номеров: {{ found_rooms|length }}</h3>
+<table>
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Номер</th>
+            <th>Категория</th>
+            <th>Этаж</th>
+            <th>Тариф/сутки</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for room in found_rooms %}
+        <tr>
+            <td>{{ room.id }}</td>
+            <td>{{ room.number }}</td>
+            <td>{{ room.category_name }}</td>
+            <td>{{ room.floor }}</td>
+            <td>{{ room.price_per_night }} руб</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% elif date_in and date_out %}
+<p class="no-data">Свободных номеров на указанные даты не найдено.</p>
+{% endif %}
+{% endblock %}

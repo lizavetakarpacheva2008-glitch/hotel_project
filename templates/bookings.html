@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Бронирование{% endblock %}
+
+{% block content %}
+<h2>Бронирование</h2>
+
+<div class="filters">
+    <form method="GET" action="/bookings">
+        <label>Статус:
+            <select name="status">
+                <option value="">Все</option>
+                <option value="создана" {% if status_filter == 'создана' %}selected{% endif %}>Создана</option>
+                <option value="подтверждена" {% if status_filter == 'подтверждена' %}selected{% endif %}>Подтверждена</option>
+                <option value="заезд" {% if status_filter == 'заезд' %}selected{% endif %}>Заезд</option>
+                <option value="выезд" {% if status_filter == 'выезд' %}selected{% endif %}>Выезд</option>
+                <option value="отменена" {% if status_filter == 'отменена' %}selected{% endif %}>Отменена</option>
+            </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Применить</button>
+        <a href="/bookings" class="btn btn-outline">Сбросить</a>
+    </form>
+</div>
+
+<div class="actions">
+    <a href="/bookings/add" class="btn btn-primary">Создать бронь</a>
+    <a href="/rooms" class="btn btn-outline">К номерному фонду</a>
+</div>
+
+<div class="table-wrap">
+    <table>
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Гость</th>
+            <th>Телефон</th>
+            <th>Номер</th>
+            <th>Категория</th>
+            <th style="width:110px">Заезд</th>
+            <th style="width:110px">Выезд</th>
+            <th>Статус</th>
+            <th>Сумма</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ b.guest_fio }}</td>
+            <td>{{ b.guest_phone }}</td>
+            <td>{{ b.room_number }}</td>
+            <td>{{ b.category_name }}</td>
+            <td>{{ b.date_in|format_date }}</td>
+            <td>{{ b.date_out|format_date }}</td>
+            <td><span class="badge badge-{{ b.status }}">{{ b.status|title }}</span></td>
+            <td>
+                {% if b.status == 'выезд' %}
+                    {{ b.total_amount|int|format_thousands }} ₽
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>
+                <a href="/bookings/edit/{{ b.id }}" class="btn-pill btn-pill-edit">Изменить</a>
+                {% if b.status == 'создана' %}
+                <a href="/bookings/status/{{ b.id }}/подтверждена" class="btn-pill btn-pill-confirm">Подтвердить</a>
+                {% endif %}
+                {% if b.status == 'подтверждена' %}
+                <a href="/bookings/status/{{ b.id }}/заезд" class="btn-pill btn-pill-checkin">Заезд</a>
+                {% endif %}
+                {% if b.status == 'заезд' %}
+                <a href="/bookings/status/{{ b.id }}/выезд" class="btn-pill btn-pill-checkout">Выезд</a>
+                {% endif %}
+                {% if b.status in ('создана', 'подтверждена') %}
+                <a href="/bookings/cancel/{{ b.id }}" class="btn-pill btn-pill-cancel"
+                   onclick="return confirm('Отменить бронь №{{ b.id }}?')">Отменить</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+    </div>
+    {% if not bookings %}
+<p class="no-data">Брони не найдены.</p>
+{% endif %}
+{% endblock %}

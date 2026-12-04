@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Отчётность{% endblock %}
+
+{% block content %}
+<h2>Отчётность</h2>
+
+<!-- Сводка -->
+<div class="info-panel">
+    <div class="info-item">
+        <span class="info-label">Загрузка сегодня:</span>
+        <span class="info-value">{{ today_occupancy }}%</span>
+    </div>
+    <div class="info-item">
+        <span class="info-label">Выручка за месяц:</span>
+        <span class="info-value">{{ month_revenue|int|format_thousands }} ₽</span>
+    </div>
+    <div class="info-item">
+        <span class="info-label">Активные брони:</span>
+        <span class="info-value">{{ active_count }}</span>
+    </div>
+</div>
+
+<!-- Карточки отчётов -->
+<div class="dashboard-cards">
+    <a href="/reports/occupancy" class="card">
+        <div class="card-icon">📊</div>
+        <h3>Загрузка гостиницы</h3>
+        <p class="card-description">Процент занятых номеров на текущую дату</p>
+    </a>
+
+    <a href="/reports/revenue" class="card">
+        <div class="card-icon">💰</div>
+        <h3>Выручка за период</h3>
+        <p class="card-description">Сумма оплат за выбранный интервал дат</p>
+    </a>
+
+    <a href="/reports/current" class="card">
+        <div class="card-icon">📅</div>
+        <h3>Текущие бронирования</h3>
+        <p class="card-description">Активные брони: заезд и подтверждённые</p>
+    </a>
+</div>
+{% endblock %}
