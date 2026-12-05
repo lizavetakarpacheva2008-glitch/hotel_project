@@ -234,3 +234,75 @@
 2026-12-05 13:54:21,415 | INFO | Запрос: GET /static/style.css
 2026-12-05 13:54:22,524 | INFO | Запрос: GET /rooms
 2026-12-05 13:55:46,800 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:20:49,050 | INFO | Приложение Grand Peter запущено
+2026-12-05 21:20:49,364 | INFO | Приложение Grand Peter запущено
+2026-12-05 21:20:50,106 | INFO | Запрос: GET /
+2026-12-05 21:20:50,163 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:20:56,637 | INFO | Запрос: GET /rooms
+2026-12-05 21:20:56,652 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:20:58,474 | INFO | Запрос: GET /bookings
+2026-12-05 21:20:58,491 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:00,298 | INFO | Запрос: GET /rooms
+2026-12-05 21:21:00,308 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:04,975 | INFO | Запрос: GET /bookings
+2026-12-05 21:21:04,985 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:09,559 | INFO | Запрос: GET /rooms
+2026-12-05 21:21:09,569 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:10,847 | INFO | Запрос: GET /categories
+2026-12-05 21:21:10,860 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:13,051 | INFO | Запрос: GET /rooms
+2026-12-05 21:21:13,061 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:29,031 | INFO | Запрос: GET /bookings
+2026-12-05 21:21:29,040 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:30,576 | INFO | Запрос: GET /bookings/add
+2026-12-05 21:21:30,589 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:21:46,516 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:21:46,531 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:32:10,794 | INFO | Приложение Grand Peter запущено
+2026-12-05 21:32:11,071 | INFO | Приложение Grand Peter запущено
+2026-12-05 21:32:12,826 | INFO | Запрос: GET /
+2026-12-05 21:32:12,882 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:32:14,172 | INFO | Запрос: GET /bookings
+2026-12-05 21:32:14,189 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:32:15,645 | INFO | Запрос: GET /bookings/add
+2026-12-05 21:32:15,657 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:32:24,060 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:32:24,071 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:32:50,761 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:32:50,773 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:33:13,241 | INFO | Запрос: GET /bookings
+2026-12-05 21:33:13,253 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:33:14,283 | INFO | Запрос: GET /bookings/add
+2026-12-05 21:33:14,292 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:33:26,440 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:33:26,450 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:34:05,631 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:34:05,642 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:36:48,329 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:36:48,332 | DEBUG | calculate_nights: date_in=2026-12-20, date_out=2026-12-27
+2026-12-05 21:36:48,347 | INFO | Запрос: GET /bookings
+2026-12-05 21:36:48,356 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:38:55,740 | INFO | Запрос: GET /bookings/add
+2026-12-05 21:38:55,749 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:39:07,444 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:39:07,456 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:40:23,979 | INFO | Запрос: GET /bookings/add
+2026-12-05 21:40:23,989 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:42:35,935 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:42:35,946 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:42:58,936 | INFO | Запрос: GET /
+2026-12-05 21:42:58,979 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:43:00,437 | INFO | Запрос: GET /bookings
+2026-12-05 21:43:00,446 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:43:01,343 | INFO | Запрос: GET /bookings/add
+2026-12-05 21:43:01,351 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:43:09,824 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:43:09,833 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:43:35,534 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:43:35,537 | DEBUG | calculate_nights: date_in=2026-12-20, date_out=2026-12-22
+2026-12-05 21:43:35,544 | INFO | Запрос: GET /bookings
+2026-12-05 21:43:35,557 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:43:37,540 | INFO | Запрос: POST /bookings/add
+2026-12-05 21:43:37,543 | WARNING | BookingConflictException: room_id=2, date_in=2026-12-20, date_out=2026-12-22
+2026-12-05 21:43:37,551 | INFO | Запрос: GET /static/style.css
+2026-12-05 21:47:04,933 | INFO | Приложение Grand Peter запущено
