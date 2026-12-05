@@ -1,8 +1,6 @@
-"""
-Модуль «Бронирование».
+"""Модуль «Бронирование».
 Функции для управления бронями номеров гостиницы с обработкой конфликтов.
-Интегрируется с модулем «Номерной фонд» через find_free_rooms().
-"""
+Интегрируется с модулем «Номерной фонд» через find_free_rooms()."""
 
 import sqlite3
 from datetime import datetime
@@ -13,10 +11,7 @@ from billing import calculate_invoice, save_invoice_to_booking
 from bookings_logic import dates_overlap, calculate_nights, calculate_accommodation_total
 from debug_logger import logger
 
-
-# ---------------------------------------------------------------
 # Справочные функции
-# ---------------------------------------------------------------
 
 def get_all_guests():
     """Вернуть список всех гостей."""
@@ -26,7 +21,6 @@ def get_all_guests():
     rows = cursor.fetchall()
     conn.close()
     return [dict(row) for row in rows]
-
 
 def get_guest_by_id(guest_id):
     """Вернуть гостя по id или None."""
@@ -42,10 +36,7 @@ def get_guest_by_id(guest_id):
         return dict(row)
     return None
 
-
-# ---------------------------------------------------------------
 # Функции для бронирований
-# ---------------------------------------------------------------
 
 def get_all_bookings():
     """
@@ -70,12 +61,9 @@ def get_all_bookings():
     conn.close()
     return [dict(row) for row in rows]
 
-
 def get_booking(booking_id):
-    """
-    Вернуть бронь по id с полной информацией.
-    Возвращает словарь или None.
-    """
+    """ Вернуть бронь по id с полной информацией.
+    Возвращает словарь или None. """
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
@@ -98,19 +86,14 @@ def get_booking(booking_id):
         return result
     return None
 
-
 def _dates_overlap(date_in1, date_out1, date_in2, date_out2):
-    """
-    Проверить, пересекаются ли два интервала дат.
+    """Проверить, пересекаются ли два интервала дат.
 
-    Обёртка над bookings_logic.dates_overlap для обратной совместимости.
-    """
+    Обёртка над bookings_logic.dates_overlap для обратной совместимости."""
     return dates_overlap(date_in1, date_out1, date_in2, date_out2)
 
-
 def _check_booking_conflict(room_id, date_in, date_out, exclude_booking_id=None):
-    """
-    Проверить, есть ли конфликт бронирования для указанного номера и дат.
+    """Проверить, есть ли конфликт бронирования для указанного номера и дат.
 
     Ищет в базе все не «отменённые» брони для данного номера,
     пересекающиеся с запрошенными датами.
@@ -124,8 +107,7 @@ def _check_booking_conflict(room_id, date_in, date_out, exclude_booking_id=None)
 
     Возвращает:
         None — если конфликта нет
-        str  — номер номера при конфликте
-    """
+        str  — номер номера при конфликте"""
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -153,8 +135,7 @@ def _check_booking_conflict(room_id, date_in, date_out, exclude_booking_id=None)
 
 
 def add_booking(guest_id, room_id, date_in, date_out, status="создана"):
-    """
-    Создать новое бронирование.
+    """Создать новое бронирование.
 
     Использует find_free_rooms() из roomfund.py для проверки
     доступности номера. Затем дополнительно проверяет конфликты
@@ -172,8 +153,7 @@ def add_booking(guest_id, room_id, date_in, date_out, status="создана"):
 
     Исключения:
         ValidationException    — некорректные данные
-        BookingConflictException — номер занят на выбранные даты
-    """
+        BookingConflictException — номер занят на выбранные даты"""
     # --- Валидация ---
     if not guest_id or int(guest_id) < 1:
         raise ValidationException("Выберите гостя.")
@@ -246,10 +226,8 @@ def add_booking(guest_id, room_id, date_in, date_out, status="создана"):
     conn.close()
     return booking_id
 
-
 def update_booking(booking_id, guest_id, room_id, date_in, date_out, status):
-    """
-    Обновить существующую бронь.
+    """Обновить существующую бронь.
 
     При смене номера или дат — проверяет конфликты.
     При смене статуса — обновляет статус номера.
@@ -267,8 +245,7 @@ def update_booking(booking_id, guest_id, room_id, date_in, date_out, status):
 
     Исключения:
         ValidationException    — некорректные данные
-        BookingConflictException — номер занят
-    """
+        BookingConflictException — номер занят"""
     existing = get_booking(booking_id)
     if not existing:
         raise ValidationException("Бронь с таким id не найдена.")
@@ -333,18 +310,15 @@ def update_booking(booking_id, guest_id, room_id, date_in, date_out, status):
     conn.commit()
     conn.close()
 
-
 def cancel_booking(booking_id):
-    """
-    Отменить бронь.
+    """Отменить бронь.
     Автоматически переводит номер в статус «свободен».
 
     Параметры:
         booking_id — id брони
 
     Возвращает:
-        True — если бронь отменена
-    """
+        True — если бронь отменена"""
     existing = get_booking(booking_id)
     if not existing:
         raise ValidationException("Бронь с таким id не найдена.")
@@ -366,18 +340,15 @@ def cancel_booking(booking_id):
     conn.close()
     return True
 
-
 def change_status(booking_id, new_status):
-    """
-    Изменить статус брони (подтвердить, заезд, выезд, отменить).
+    """Изменить статус брони (подтвердить, заезд, выезд, отменить).
 
     Параметры:
         booking_id — id брони
         new_status   — новый статус
 
     Возвращает:
-        True — если статус изменён
-    """
+        True — если статус изменён"""
     existing = get_booking(booking_id)
     if not existing:
         raise ValidationException("Бронь с таким id не найдена.")
@@ -439,4 +410,3 @@ def change_status(booking_id, new_status):
     conn.commit()
     conn.close()
     return True
-

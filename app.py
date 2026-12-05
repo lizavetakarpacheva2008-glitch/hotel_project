@@ -1,6 +1,4 @@
-"""
-Точка входа Flask-приложения «Grand Peter».
-"""
+"""Точка входа Flask-приложения «Grand Peter»."""
 
 from flask import Flask, render_template, request, redirect, url_for, flash
 from database import init_db
@@ -57,19 +55,15 @@ def format_date(date_str):
         return parts[2] + "." + parts[1] + "." + parts[0]
     return date_str
 
-
 # Инициализация базы данных при запуске приложения
 init_db()
 
-
 logger.info("Приложение Grand Peter запущено")
-
 
 @app.before_request
 def log_request():
     """Логирование входящих запросов."""
     logger.info("Запрос: %s %s", request.method, request.path)
-
 
 @app.route("/")
 def index():
@@ -109,12 +103,10 @@ def index():
         upcoming_checkin=upcoming_checkin,
     )
 
-
 @app.route("/roomfund")
 def roomfund():
     """Перенаправление на список номеров."""
     return redirect(url_for("rooms"))
-
 
 @app.route("/rooms")
 def rooms():
@@ -139,7 +131,6 @@ def rooms():
         category_filter=category_filter,
     )
 
-
 @app.route("/rooms/add", methods=["GET", "POST"])
 def rooms_add():
     """Форма добавления номера."""
@@ -158,7 +149,6 @@ def rooms_add():
             error = str(e)
 
     return render_template("rooms_add.html", categories=categories, error=error)
-
 
 @app.route("/rooms/edit/<int:room_id>", methods=["GET", "POST"])
 def rooms_edit(room_id):
@@ -185,7 +175,6 @@ def rooms_edit(room_id):
         "rooms_edit.html", room=room, categories=categories, error=error
     )
 
-
 @app.route("/rooms/delete/<int:room_id>", methods=["POST"])
 def rooms_delete(room_id):
     """Удаление номера."""
@@ -195,7 +184,6 @@ def rooms_delete(room_id):
         error = str(e)
     return redirect(url_for("rooms"))
 
-
 # Категории
 
 @app.route("/categories")
@@ -203,7 +191,6 @@ def categories():
     """Список категорий номеров."""
     all_categories = get_all_categories()
     return render_template("categories.html", categories=all_categories)
-
 
 @app.route("/categories/add", methods=["GET", "POST"])
 def categories_add():
@@ -221,7 +208,6 @@ def categories_add():
             error = str(e)
 
     return render_template("categories_add.html", error=error)
-
 
 @app.route("/categories/edit/<int:category_id>", methods=["GET", "POST"])
 def categories_edit(category_id):
@@ -246,7 +232,6 @@ def categories_edit(category_id):
         "categories_edit.html", category=category, error=error
     )
 
-
 # Поиск свободных номеров
 
 @app.route("/free-rooms")
@@ -268,7 +253,6 @@ def free_rooms():
         date_in=date_in,
         date_out=date_out,
     )
-
 
 @app.route("/booking")
 def booking():
@@ -293,7 +277,6 @@ def bookings():
         bookings=all_bookings,
         status_filter=status_filter,
     )
-
 
 @app.route("/bookings/add", methods=["GET", "POST"])
 def bookings_add():
@@ -349,7 +332,6 @@ def bookings_add():
         step=step,
     )
 
-
 @app.route("/bookings/edit/<int:booking_id>", methods=["GET", "POST"])
 def bookings_edit(booking_id):
     """Форма редактирования брони."""
@@ -383,7 +365,6 @@ def bookings_edit(booking_id):
         error=error,
     )
 
-
 @app.route("/bookings/cancel/<int:booking_id>")
 def bookings_cancel(booking_id):
     """Отмена брони."""
@@ -392,7 +373,6 @@ def bookings_cancel(booking_id):
     except ValidationException as e:
         error = str(e)
     return redirect(url_for("bookings"))
-
 
 @app.route("/bookings/status/<int:booking_id>/<string:new_status>")
 def bookings_change_status(booking_id, new_status):
@@ -403,7 +383,6 @@ def bookings_change_status(booking_id, new_status):
         error = str(e)
     return redirect(url_for("bookings"))
 
-
 @app.route("/billing")
 def billing():
     """Список броней, ожидающих расчёт (заезд / выезд)."""
@@ -413,7 +392,6 @@ def billing():
         key=lambda b: (0 if b["status"] == "заезд" else 1, b["date_in"])
     )
     return render_template("billing.html", bookings=checkin_bookings)
-
 
 @app.route("/billing/<int:booking_id>", methods=["GET", "POST"])
 def billing_card(booking_id):
@@ -454,7 +432,6 @@ def billing_card(booking_id):
         early_checkout_warning=early_checkout_warning,
     )
 
-
 @app.route("/billing/calculate/<int:booking_id>")
 def billing_calculate(booking_id):
     """
@@ -469,7 +446,6 @@ def billing_calculate(booking_id):
         error = str(e)
     return redirect(url_for("billing_card", booking_id=booking_id))
 
-
 @app.route("/billing/checkout/<int:booking_id>")
 def billing_checkout(booking_id):
     """
@@ -482,7 +458,6 @@ def billing_checkout(booking_id):
     except ValidationException as e:
         error = str(e)
     return redirect(url_for("billing_card", booking_id=booking_id))
-
 
 # Отчётность
 
@@ -518,7 +493,6 @@ def reports():
         month_revenue=month_revenue,
         active_count=active_count,
     )
-
 
 @app.route("/reports/occupancy", methods=["GET"])
 def reports_occupancy():
@@ -563,7 +537,6 @@ def reports_occupancy():
         error=error,
     )
 
-
 @app.route("/reports/revenue", methods=["GET"])
 def reports_revenue():
     """Отчёт «Выручка за период»."""
@@ -607,7 +580,6 @@ def reports_revenue():
         error=error,
     )
 
-
 @app.route("/reports/current")
 def reports_current():
     """Отчёт «Текущие бронирования»."""
@@ -615,7 +587,6 @@ def reports_current():
     # Сортировка по дате заезда по возрастанию
     current.sort(key=lambda b: b["date_in"])
     return render_template("current.html", bookings=current)
-
 
 if __name__ == "__main__":
     app.run(debug=True)
