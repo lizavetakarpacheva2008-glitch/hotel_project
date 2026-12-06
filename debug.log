@@ -306,3 +306,17 @@
 2026-12-05 21:43:37,543 | WARNING | BookingConflictException: room_id=2, date_in=2026-12-20, date_out=2026-12-22
 2026-12-05 21:43:37,551 | INFO | Запрос: GET /static/style.css
 2026-12-05 21:47:04,933 | INFO | Приложение Grand Peter запущено
+2026-12-06 15:09:55,238 | DEBUG | calculate_nights: date_in=2026-01-10, date_out=2026-01-13
+2026-12-06 15:09:55,299 | DEBUG | calculate_nights: date_in=2026-01-10, date_out=2026-01-11
+2026-12-06 15:09:55,302 | DEBUG | calculate_nights: date_in=2026-01-10, date_out=2026-01-10
+2026-12-06 15:09:55,302 | ERROR | calculate_nights: date_out <= date_in — nights=0
+2026-12-06 15:09:55,306 | DEBUG | calculate_nights: date_in=2026-01-15, date_out=2026-01-10
+2026-12-06 15:09:55,306 | ERROR | calculate_nights: date_out <= date_in — nights=-5
+2026-12-06 15:09:55,308 | DEBUG | calculate_nights: date_in=2026-01-31, date_out=2026-02-02
+2026-12-06 15:09:55,310 | DEBUG | calculate_nights: date_in=2026-12-30, date_out=2027-01-02
+2026-12-06 15:09:55,313 | DEBUG | calculate_nights: date_in=10-01-2026, date_out=15-01-2026
+2026-12-06 15:09:55,313 | ERROR | calculate_nights: некорректный формат дат — date_in=10-01-2026, date_out=15-01-2026
+2026-12-06 15:09:55,319 | DEBUG | calculate_nights: date_in=2026-01-10, date_out=2026-01-13
+2026-12-06 15:09:55,321 | DEBUG | calculate_nights: date_in=2026-03-01, date_out=2026-03-05
+2026-12-06 15:09:55,389 | DEBUG | calculate_nights: date_in=2026-01-10, date_out=2026-01-15
+2026-12-06 15:09:55,402 | DEBUG | calculate_nights: date_in=2026-11-27, date_out=2026-12-01
